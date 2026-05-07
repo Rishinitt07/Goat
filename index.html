@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rithu | Architecture Portfolio</title>
+    <meta
+      name="description"
+      content="Premium architecture portfolio of Rithu — cinematic, minimal, and story-driven."
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  </head>
+
+  <body>
+    <div id="transition-overlay" aria-hidden="true"></div>
+
+    <div id="loading-screen" role="status" aria-live="polite">
+      <div class="loader-ring" aria-hidden="true">
+        <div class="loader-scribble"></div>
+      </div>
+      <div class="loader-text">
+        <div class="loader-title">Sketching portfolio</div>
+        <div class="loader-sub">pencil lines, studio rhythm…</div>
+      </div>
+    </div>
+
+    <div id="cursor-follower" aria-hidden="true"></div>
+
+    <header class="topbar glass">
+      <a class="brand" href="#hero" data-nav-link="hero">Rithu</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects" data-nav-link="projects">Projects</a>
+        <a href="#about" data-nav-link="about">About</a>
+        <a href="#skills" data-nav-link="skills">Skills</a>
+        <a href="#process" data-nav-link="process">Process</a>
+        <a href="#gallery" data-nav-link="gallery">Gallery</a>
+        <a href="#contact" data-nav-link="contact">Contact</a>
+      </nav>
+
+      <div class="controls">
+        <button id="mode-toggle" class="icon-btn" type="button" aria-label="Toggle dark/light mode">
+          <span class="icon-sun" aria-hidden="true">◐</span>
+          <span class="icon-moon" aria-hidden="true">◑</span>
+        </button>
+        <!-- <button id="music-toggle" class="icon-btn" type="button" aria-label="Toggle ambient piano tone">
+          <span aria-hidden="true">♫</span>
+        </button> -->
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="section hero">
+        <div class="hero-grid">
+          <div class="hero-canvas">
+            <div class="paper" aria-hidden="true">
+              <div class="paper-grid"></div>
+              <div class="paper-texture"></div>
+
+              <figure class="portrait-photo-wrap">
+                <img
+                  id="portrait-photo"
+                  class="portrait-photo"
+                  src="./rithu-photo.jpg"
+                  alt="Rithu portrait"
+                />
+                <canvas
+                  id="portrait-sketch"
+                  class="portrait-sketch"
+                  width="760"
+                  height="920"
+                  aria-label="Rithu portrait in pencil sketch style"
+                ></canvas>
+                <figcaption class="photo-note">Drop your image as `rithu-photo.jpg` in this folder</figcaption>
+              </figure>
+
+              <div class="blueprint-corners" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero-signature" aria-hidden="true">
+              <svg class="signature-svg" viewBox="0 0 520 140">
+                <path
+                  id="signature-path"
+                  d="M35 95
+                    C55 60 70 55 90 85
+                    C110 115 130 110 150 80
+                    C170 50 190 60 200 90
+                    C210 120 235 120 260 95
+                    C285 70 300 60 320 75
+                    C340 90 350 115 380 110
+                    C410 105 435 70 460 60
+                    C485 50 500 62 490 90"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span class="kicker-dot"></span>
+              <span>Architecture student</span>
+            </div>
+
+            <div class="name-wrap">
+              <h1 id="name-reveal" class="name-reveal" aria-label="Rithu">
+                Rithu
+              </h1>
+            </div>
+
+            <h2 id="tagline" class="tagline" aria-label="Designing Spaces, Creating Experiences.">
+              <span class="tagline-typed"></span><span class="tagline-caret">|</span>
+            </h2>
+
+            <p class="hero-intro">
+              I design spaces with a story-first mindset—balancing material clarity, spatial rhythm, and cinematic light.
+            </p>
+
+            <div class="cta-row">
+              <button class="btn btn-primary" type="button" data-scroll-to="projects">
+                View Projects
+              </button>
+              <button class="btn btn-ghost" type="button" data-scroll-to="about">
+                About Me
+              </button>
+              <button class="btn btn-ghost" type="button" data-scroll-to="contact">
+                Contact
+              </button>
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-item">
+                <div class="meta-label">Focus</div>
+                <div class="meta-value">Cultural + Residential Architecture</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Approach</div>
+                <div class="meta-value">Sketch → Model → Atmosphere</div>
+              </div>
+            </div>
+
+            <div class="scroll-hint" aria-hidden="true">
+              <span class="scroll-hint-line"></span>
+              <span class="scroll-hint-text">Scroll</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section about">
+        <div class="section-head">
+          <h3 class="section-title">About</h3>
+          <p class="section-sub">
+            A timeline of how sketches became spaces—and spaces became experiences.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="timeline-wrap">
+            <div class="timeline-line" aria-hidden="true"></div>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <div class="tl-badge">2019</div>
+                <div class="tl-content">
+                  <h4>Getting into Art</h4>
+                  <p>Pro Level</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="tl-badge">2021</div>
+                <div class="tl-content">
+                  <h4>mmmmmmmmm</h4>
+                  <p>Ragebaiter</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="tl-badge">2023</div>
+                <div class="tl-content">
+                  <h4>Started College</h4>
+                  <p>Started Architecture to dominate everyone</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="tl-badge">Now</div>
+                <div class="tl-content">
+                  <h4>Healthy Kutta</h4>
+                  <p>Goatieee</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="about-card glass">
+            <div class="about-card-bg" aria-hidden="true"></div>
+            <div class="about-inner">
+              <h4 class="card-title">Education & Philosophy</h4>
+              <p class="card-text">
+                Rithu builds architectural ideas like a sketchbook: start with gesture, refine with geometry,
+                and finalize with atmospheric detail.
+              </p>
+
+              <div class="pill-row" aria-label="Software skills">
+                <span class="pill">AutoCAD</span>
+                <span class="pill">SketchUp</span>
+                <span class="pill">Rhino</span>
+                <span class="pill">Revit</span>
+                <span class="pill">Photoshop</span>
+                <span class="pill">Illustrator</span>
+                <span class="pill">Lumion</span>
+              </div>
+
+              <div class="about-philosophy">
+                <div class="ph-item">
+                  <div class="ph-title">Design principle</div>
+                  <div class="ph-body">“Every line earns its space.”</div>
+                </div>
+                <div class="ph-item">
+                  <div class="ph-title">Studio habit</div>
+                  <div class="ph-body">Sketch daily. Render carefully. Edit always.</div>
+                </div>
+              </div>
+
+              <div class="blueprint-anim" aria-hidden="true">
+                <div class="bp-line bp-1"></div>
+                <div class="bp-line bp-2"></div>
+                <div class="bp-line bp-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section projects">
+        <div class="section-head">
+          <h3 class="section-title">Projects</h3>
+          <p class="section-sub">Premium case studies—hover for a studio-grade tilt interaction.</p>
+        </div>
+
+        <div id="projects-masonry" class="projects-masonry"></div>
+      </section>
+
+      <section id="skills" class="section skills">
+        <div class="section-head">
+          <h3 class="section-title">Skills</h3>
+          <p class="section-sub">Animated meters that fill like graphite shading.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skills-bg" aria-hidden="true"></div>
+          <div id="skills-meters" class="meters"></div>
+        </div>
+      </section>
+
+      <section id="process" class="section process">
+        <div class="section-head">
+          <h3 class="section-title">Design Process</h3>
+          <p class="section-sub">Concept → Sketch → Model → Render → Final Presentation.</p>
+        </div>
+
+        <div class="process-wrap">
+          <div class="process-rail" aria-hidden="true"></div>
+          <div class="process-steps" id="process-steps"></div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section gallery">
+        <div class="section-head">
+          <h3 class="section-title">Gallery</h3>
+          <p class="section-sub">Sketches, models, renders—open in a lightbox.</p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="section-head">
+          <h3 class="section-title">Contact</h3>
+          <p class="section-sub">Let’s design something with an emotional spine.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card glass">
+            <form id="contact-form" class="form" novalidate>
+              <div class="form-row">
+                <input class="input" id="name" name="name" type="text" autocomplete="name" required />
+                <label class="label" for="name">Your Name</label>
+              </div>
+              <div class="form-row">
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required />
+                <label class="label" for="email">Email</label>
+              </div>
+              <div class="form-row">
+                <input class="input" id="topic" name="topic" type="text" required />
+                <label class="label" for="topic">Topic</label>
+              </div>
+              <div class="form-row">
+                <textarea class="input textarea" id="message" name="message" rows="5" required></textarea>
+                <label class="label" for="message">Message</label>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Send Message</button>
+                <button class="btn btn-ghost" type="button" id="reset-form">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-side glass">
+            <div class="contact-side-inner">
+              <div class="contact-chip">Studio-ready portfolio</div>
+              <div class="contact-big">
+                Available for collaborations, thesis support, and architecture visualization work.
+              </div>
+              <div class="contact-lines" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="contact-mini">
+                <div class="mini-item">
+                  <div class="mini-label">Location</div>
+                  <div class="mini-value">Kerala</div>
+                </div>
+                <div class="mini-item">
+                  <div class="mini-label">Email</div>
+                  <div class="mini-value">rithu@gmail.com</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <span>© <span id="year"></span> Rithu</span>
+          <span class="footer-sep">•</span>
+          <span>Architecture portfolio</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button class="lightbox-close" type="button" aria-label="Close lightbox">✕</button>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" alt="Gallery item" />
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous item">‹</button>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next item">›</button>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
+
